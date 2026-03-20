@@ -1,0 +1,42 @@
+#!/usr/bin/env node 
+const fs=require("fs");
+const path=require("path");
+const args=process.argv.slice(2);
+const option=args[0];
+const name=args[1];
+const dir=args[2];
+if(!dir && !name)
+{
+console.log("please check the correctness options or directory path or file name");
+  return 0;
+}
+else{
+var pathtoperform = path.join(dir,name);
+}
+if(option ==="-h" || option ==="--help")
+{
+  console.log("-cf or --createfile  to create a file");
+  console.log("-cF or --createFolder to craete a folder");
+  console.log("-h or --help   shows all commands that include in this");
+  }
+else if(option ==="-cF" || option ==="--createfolder") {
+  fs.mkdirSync(pathtoperform,{recursive:true});
+  console.log("folder is craeted successfully:",args[1]);
+}
+else if(option ==="-cf" || option ==="--createfile")
+  {
+fs.writeFileSync(pathtoperform,"");
+  console.log("file created successfully:",args[1]);
+}
+else if(option === "-crf" || option=== "--deletefile")
+  {
+  try{
+
+    fs.unlinkSync(pathtoperform)
+    console.log("the file removed successfully:",args[1]);
+  }
+  catch (err)
+{
+    console.error("the error is :",err.message);
+  }
+}

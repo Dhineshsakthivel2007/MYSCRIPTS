@@ -1,0 +1,21 @@
+#!/bin/bash
+git init
+git add .
+echo "enter the commit msg"
+read msg
+git commit -m "$msg"
+branch=$(git branch --show-current)
+echo "$branch"
+if [ "$branch" != "main" ]; then
+  git branch -M main
+fi
+origin=$(git remote -v)
+if [ -z "$origin" ]; then
+  echo "enter the remote origin:"
+  read remote_origin
+  git remote add origin "$remote_origin"
+  git push -u origin main
+else
+  echo "remote origin already exsist"
+  git push
+fi

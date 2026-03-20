@@ -1,0 +1,4 @@
+#! /bin/bash
+echo "haimessage"
+ls
+cd ~/Desktop/
